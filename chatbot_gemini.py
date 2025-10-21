@@ -21,26 +21,37 @@ Yo le paso sentimientos y usted analiza el sentimiento de los mensajes y me das 
 # Crear el modelo de Gemini
 model = genai.GenerativeModel("gemini-2.5-flash")
 
-# mensajes = [{"role": "system","content":system_rol}]
+class Sentimiento:
+    def __init__(self,nombre,color):
+        self.nombre = nombre
+        self.color = color
+        
+    def __str__(self):
+        return  "\x1b[1;{}m{}\x1b[0;37m".format(self.color,self.nombre)
+    
+
 
 class AnalizadorDeSentimientos:
-    def analizar_sentimiento(self,polaridad):
-        if polaridad > -0.8 and polaridad <=-0.3:
-            return "\x1b[1;31m" + "Negativo" +"\x1b[0;37m"
-        elif polaridad > -0.3 and polaridad <-0.1:
-            return "\x1b[1;31m" + "Algo Negativo" +"\x1b[0;37m"
-        elif polaridad >= -0.1 and polaridad <=0.1:
-            return "\x1b[1;33m" + "Neutral" +"\x1b[0;37m"
-        elif polaridad >= 0.1 and polaridad <=0.4:
-            return "\x1b[1;32m" + "Algo positivo" +"\x1b[0;37m"
-        elif polaridad >= 0.4 and polaridad <=0.9:
-            return "\x1b[1;32m" + "Positivo" +"\x1b[0;37m"
-        elif polaridad > 0.9:
-            return "\x1b[1;32m" + "Muy Positivo" +"\x1b[0;37m"
-        else: 
-            return "\x1b[1;31m" + "Muy Negativo" +"\x1b[0;37m"
+    def __init__(self,rangos):
+        self.rangos = rangos
         
-analizador = AnalizadorDeSentimientos()
+    def analizar_sentimiento(self,polaridad):
+        for rango, sentimiento in self.rangos:
+            if rango[0] < polaridad <= rango [1]:
+                return sentimiento
+        return Sentimiento ("Muy Negativo","31")
+
+rangos = [
+    ((-0.6,-0.3), Sentimiento ("Negativo","31")),
+    ((-0.3,-0.1), Sentimiento ("Algo negativo","31")),
+    ((-0.1,0.1), Sentimiento ("Neutral","33")),
+    ((0.1,0.4), Sentimiento ("Algo positivo","32")),
+    ((0.4,0.9), Sentimiento ("Positivo","32")),
+    ((0.9,1), Sentimiento ("Muy positivo","32"))
+]
+        
+        
+analizador = AnalizadorDeSentimientos(rangos)
 # resultado = analizador.analizar_sentimiento(0.95)
 # print(resultado)
 

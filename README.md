@@ -90,7 +90,8 @@ chatbotGEMINI/
 
 # 🧑‍💻 Autor
 - Eimer Jesús Santiago Hernández
-Desarrollador de software — Aprendiendo IA y modelos de lenguaje.
+- Desarrollador de software 
+— Aprendiendo IA y modelos de lenguaje.
 
 # 🏁 Licencia
 
